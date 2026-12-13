@@ -66,3 +66,16 @@ document.querySelector('#newsletter-form').addEventListener('submit', (event) =>
 });
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+const yesterday = new Date();
+yesterday.setDate(yesterday.getDate() - 1);
+const yesterdayLabel = yesterday.toLocaleDateString('pt-MZ', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric'
+});
+const dateElement = document.querySelector('#yesterday-date');
+if (dateElement) dateElement.textContent = `• ${yesterdayLabel}`;
+document.querySelectorAll('.card-date').forEach((element) => {
+  element.textContent = `Ontem • ${yesterdayLabel}`;
+});
